@@ -270,7 +270,6 @@ const heroBg = $('#heroBg');
 const heroOrbit = $('#heroOrbit');
 const heroWatermark = $('#heroWatermark');
 const heroProps = $('#heroProps');
-const heroProgressBar = $('#heroProgressBar');
 
 /* Double couche de fond avec onde circulaire à chaque swipe */
 const bgLayers = [0, 1].map(() => {
@@ -537,7 +536,6 @@ function goHero(idx, dir, instant = false, fromDragX = 0) {
   if (!instant && nextIdx === heroState.idx && dir === 0) return;
   heroState.idx = nextIdx;
   heroState.elapsed = 0;
-  if (heroProgressBar) heroProgressBar.style.transform = 'scaleX(0)';
   const d = activeDish();
   setHeroBg(d.bg, dir || 1, instant);
   transitionPlate(d, dir || 1, instant, fromDragX);
@@ -635,9 +633,6 @@ heroEl.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') 
       const modalOpen = $('#productDlg').open || $('#storyDlg').open || $('#cartDlg').open;
       if (heroState.auto && !heroState.hovered && !heroState.dragging && !modalOpen) {
         heroState.elapsed += dt;
-        if (heroProgressBar) {
-          heroProgressBar.style.transform = `scaleX(${Math.min(1, heroState.elapsed / AUTO_MS).toFixed(4)})`;
-        }
         if (heroState.elapsed >= AUTO_MS) {
           goHero(heroState.idx + 1, 1);
         }
