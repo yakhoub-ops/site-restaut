@@ -308,16 +308,30 @@ function setHeroBg(bgCss, dir = 1, instant = false) {
   );
 }
 
-/* Explosion radiale des glaçons en verre 3D autour du plat */
+/* Explosion radiale des glaçons en verre 3D ancrée sur le centre réel de l'assiette (PC & mobile) */
 let activeProps = [];
+let lastHeroW = 0;
 let lastHeroH = 0;
-function propY(dy) {
-  const h = heroEl.clientHeight || window.innerHeight;
-  return ((dy / 100) * h).toFixed(1) + 'px';
+function getPlateOrigin() {
+  const hr = heroEl.getBoundingClientRect();
+  const or = heroOrbit.getBoundingClientRect();
+  if (!hr.width || !hr.height || !or.width) {
+    return { cx: 71, cy: 50, rx: 220, ry: 220, scale: 1 };
+  }
+  const r = or.width / 2;
+  return {
+    cx: ((or.left - hr.left + r) / hr.width) * 100,
+    cy: ((or.top - hr.top + or.height / 2) / hr.height) * 100,
+    rx: r,
+    ry: or.height / 2,
+    scale: Math.max(0.56, Math.min(1, or.width / 540)),
+  };
 }
 function burstProps(dishId, instant = false) {
   const slots = PROP_SLOTS_DESKTOP;
   const delays = [40, 78, 110, 136, 158, 176];
+  const origin = getPlateOrigin();
+  lastHeroW = heroEl.clientWidth || window.innerWidth;
   lastHeroH = heroEl.clientHeight || window.innerHeight;
 
   const old = [...heroProps.children];
@@ -334,28 +348,32 @@ function burstProps(dishId, instant = false) {
   });
 
   activeProps = [];
-  // Légère variation d'angle par plat pour que chaque swipe ait un mouvement frais
   const seed = (dishId.charCodeAt(0) + dishId.length) % 5;
   slots.forEach((s, k) => {
     const el = document.createElement('div');
     el.className = `prop ${s.depthCls}`;
-    const dx = s.x + ((seed - 2) * (k % 2 ? 1.2 : -1.2));
-    const dy = s.y + ((seed - 2) * (k % 2 ? -1 : 1));
-    el.style.setProperty('--sz', s.sz + 'px');
+    el.style.left = `${origin.cx.toFixed(2)}%`;
+    el.style.top = `${origin.cy.toFixed(2)}%`;
+    const angJitter = (seed - 2) * (k % 2 ? 0.05 : -0.05);
+    // Position proportionnelle au rayon réel de l'assiette (identique bureau & téléphone)
+    const px = ((s.x / 20) + angJitter) * origin.rx * 1.18;
+    const py = ((s.y / 28) - angJitter) * origin.ry * 1.12;
+    const sz = Math.round(s.sz * origin.scale);
+    el.style.setProperty('--sz', sz + 'px');
     el.style.setProperty('--rot', (s.rot + seed * 5) + 'deg');
     el.style.setProperty('--dur', (4.8 + (k % 4) * 0.7) + 's');
     el.style.setProperty('--del', (-k * 0.7) + 's');
-    const rest = `translate3d(${dx}vw, ${propY(dy)}, 0)`;
+    const rest = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
     el.dataset.rest = rest;
     el.style.transform = rest;
     el.innerHTML = `<div class="prop-inner"><div class="${s.kind === 'ice' ? 'ice-cube' : 'glass-orb'}"></div></div>`;
     heroProps.appendChild(el);
-    activeProps.push({ el, x: dx, y: dy, d: s.d });
+    activeProps.push({ el, px, py, d: s.d });
 
     if (!instant && !reduceMotion.matches) {
       el.animate(
         [
-          { opacity: 0, transform: `translate3d(${(dx * 0.45).toFixed(1)}vw, ${propY(dy * 0.45)}, 0) scale(0.68) rotate(-26deg)` },
+          { opacity: 0, transform: `translate3d(${(px * 0.45).toFixed(1)}px, ${(py * 0.45).toFixed(1)}px, 0) scale(0.68) rotate(-26deg)` },
           { opacity: 1, transform: rest + ' scale(1) rotate(0deg)' },
         ],
         {
@@ -609,7 +627,7 @@ heroEl.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') 
         cy += (ty - cy) * 0.09;
         heroOrbit.style.transform = `perspective(1100px) translate3d(${(cx * 14).toFixed(2)}px, ${(cy * 11).toFixed(2)}px, 0) rotateX(${(-cy * 5.5).toFixed(2)}deg) rotateY(${(cx * 6.5).toFixed(2)}deg)`;
         activeProps.forEach((p) => {
-          p.el.style.transform = `translate3d(calc(${p.x}vw + ${(-cx * 26 * p.d).toFixed(1)}px), calc(${propY(p.y)} + ${(-cy * 18 * p.d).toFixed(1)}px), 0)`;
+          p.el.style.transform = `translate3d(${(p.px - cx * 26 * p.d).toFixed(1)}px, ${(p.py - cy * 18 * p.d).toFixed(1)}px, 0)`;
         });
       }
 
@@ -682,7 +700,7 @@ heroEl.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') 
       const clamped = Math.max(-220, Math.min(220, dx));
       currentPlate.style.transform = `translate3d(${(clamped * 0.58).toFixed(1)}px, ${(Math.abs(clamped) * 0.03).toFixed(1)}px, 0) rotate(${(clamped * 0.035).toFixed(2)}deg) scale(0.985)`;
       activeProps.forEach((p) => {
-        p.el.style.transform = `translate3d(calc(${p.x}vw + ${(clamped * 0.14 * p.d).toFixed(1)}px), ${propY(p.y)}, 0)`;
+        p.el.style.transform = `translate3d(${(p.px + clamped * 0.14 * p.d).toFixed(1)}px, ${p.py.toFixed(1)}px, 0)`;
       });
     }
   });
@@ -756,34 +774,31 @@ document.addEventListener('keydown', (e) => {
   };
 
   const apply = (v, vel) => {
-    // Proximité du croisement exact au centre (1 au centre exact, 0 aux extrémités)
+    const mobile = window.innerWidth <= 900;
+    const sweep = mobile ? 54 : 84;
+    const echoSweep = mobile ? 74 : 112;
     const peak = Math.max(0, 1 - Math.abs(v) * 2.5);
     const scale = 0.96 + peak * 0.085;
-    // Skew cinétique réactif à la vitesse réelle du scroll
-    const skew = Math.max(-10, Math.min(10, vel * 52));
-    // Inclinaison diagonale opposée qui se redresse exactement au croisement
-    const tilt = v * 4.2;
+    const skew = Math.max(-10, Math.min(10, vel * (mobile ? 38 : 52)));
+    const tilt = v * (mobile ? 3.2 : 4.2);
 
-    // Croisement ample : Fait maison (droite -> gauche) croise Servi chaud (gauche -> droite)
     if (darkLine) {
-      darkLine.style.transform = `translate3d(${(v * -84).toFixed(3)}vw, ${(Math.abs(v) * -14).toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotate(${(-tilt).toFixed(2)}deg) skewX(${(-skew).toFixed(2)}deg)`;
+      darkLine.style.transform = `translate3d(${(v * -sweep).toFixed(3)}vw, ${(Math.abs(v) * -12).toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotate(${(-tilt).toFixed(2)}deg) skewX(${(-skew).toFixed(2)}deg)`;
     }
     if (redLine) {
-      redLine.style.transform = `translate3d(${(v * 84).toFixed(3)}vw, ${(Math.abs(v) * 14).toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotate(${tilt.toFixed(2)}deg) skewX(${skew.toFixed(2)}deg)`;
+      redLine.style.transform = `translate3d(${(v * sweep).toFixed(3)}vw, ${(Math.abs(v) * 12).toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotate(${tilt.toFixed(2)}deg) skewX(${skew.toFixed(2)}deg)`;
     }
 
-    // Échos filaires plus rapides qui fusionnent avec les lettres pleines au point de croisement
     const echoOpacity = Math.min(0.85, Math.abs(v) * 2.1 + Math.abs(vel) * 2.5);
     if (echoDark) {
-      echoDark.style.transform = `translate3d(${(v * -112).toFixed(3)}vw, ${(Math.abs(v) * -22).toFixed(1)}px, 0) scale(${(scale * 1.015).toFixed(4)}) rotate(${(-tilt * 1.35).toFixed(2)}deg) skewX(${(-skew * 1.25).toFixed(2)}deg)`;
+      echoDark.style.transform = `translate3d(${(v * -echoSweep).toFixed(3)}vw, ${(Math.abs(v) * -20).toFixed(1)}px, 0) scale(${(scale * 1.015).toFixed(4)}) rotate(${(-tilt * 1.35).toFixed(2)}deg) skewX(${(-skew * 1.25).toFixed(2)}deg)`;
       echoDark.style.opacity = echoOpacity.toFixed(3);
     }
     if (echoRed) {
-      echoRed.style.transform = `translate3d(${(v * 112).toFixed(3)}vw, ${(Math.abs(v) * 22).toFixed(1)}px, 0) scale(${(scale * 1.015).toFixed(4)}) rotate(${(tilt * 1.35).toFixed(2)}deg) skewX(${(skew * 1.25).toFixed(2)}deg)`;
+      echoRed.style.transform = `translate3d(${(v * echoSweep).toFixed(3)}vw, ${(Math.abs(v) * 20).toFixed(1)}px, 0) scale(${(scale * 1.015).toFixed(4)}) rotate(${(tilt * 1.35).toFixed(2)}deg) skewX(${(skew * 1.25).toFixed(2)}deg)`;
       echoRed.style.opacity = echoOpacity.toFixed(3);
     }
 
-    // Ligne et étoile de croisement qui s'ouvrent et pivotent au moment exact de la rencontre
     if (cross) {
       cross.style.transform = `scaleX(${(0.18 + peak * 0.82).toFixed(4)})`;
       cross.style.opacity = (0.18 + peak * 0.82).toFixed(3);
@@ -792,10 +807,10 @@ document.addEventListener('keydown', (e) => {
       crossDot.style.transform = `rotate(${(v * 260).toFixed(1)}deg) scale(${(0.75 + peak * 0.55).toFixed(3)})`;
     }
 
-    // Les 4 cartes photo croisent aussi en diagonale autour de la rencontre
+    const cardScale = mobile ? 0.55 : 1;
     cards.forEach((c) => {
       if (c.el) {
-        c.el.style.transform = `translate3d(${(v * c.x).toFixed(1)}px, ${(v * c.y).toFixed(1)}px, 0) rotate(${(c.rot + v * c.drot).toFixed(2)}deg) scale(${(0.95 + peak * 0.09).toFixed(4)})`;
+        c.el.style.transform = `translate3d(${(v * c.x * cardScale).toFixed(1)}px, ${(v * c.y * cardScale).toFixed(1)}px, 0) rotate(${(c.rot + v * c.drot).toFixed(2)}deg) scale(${(0.95 + peak * 0.09).toFixed(4)})`;
       }
     });
   };
@@ -859,35 +874,33 @@ document.addEventListener('keydown', (e) => {
   };
 
   const apply = (v, vel) => {
-    // Courbe douce près du centre pour que les cartes se verrouillent lisiblement à la rencontre
+    const mobile = window.innerWidth <= 900;
     const eased = Math.sign(v) * Math.pow(Math.min(1, Math.abs(v) * 2), 1.3) * 0.55;
     const peak = Math.max(0, 1 - Math.abs(v) * 2.4);
-    const scale = 0.96 + peak * 0.055;
-    const opacity = 0.55 + peak * 0.45;
-    const skew = Math.max(-6, Math.min(6, vel * 34));
-    const tilt = eased * 3.2;
+    const scale = 0.96 + peak * (mobile ? 0.04 : 0.055);
+    const opacity = (mobile ? 0.7 : 0.55) + peak * (mobile ? 0.3 : 0.45);
+    const skew = Math.max(-6, Math.min(6, vel * (mobile ? 22 : 34)));
+    const tilt = eased * (mobile ? 2.2 : 3.2);
+    const span = mobile ? 26 : 48;
 
     pairs.forEach(({ card, dir, copy, echo, gallery, shots }) => {
       if (!card) return;
-      const tx = eased * dir * 48; // croisement ample ±26vw de chaque côté
-      const ty = Math.abs(eased) * dir * 18;
+      const tx = eased * dir * span;
+      const ty = Math.abs(eased) * dir * (mobile ? 10 : 18);
       card.style.transform = `translate3d(${tx.toFixed(3)}vw, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotate(${(tilt * dir).toFixed(2)}deg) skewX(${(skew * dir).toFixed(2)}deg)`;
       card.style.opacity = opacity.toFixed(3);
 
-      // Parallaxe interne : texte et galerie glissent avec un léger décalage de profondeur
-      if (copy) copy.style.transform = `translate3d(${(eased * dir * 24).toFixed(1)}px, 0, 0)`;
-      if (gallery) gallery.style.transform = `translate3d(${(eased * dir * -20).toFixed(1)}px, 0, 0)`;
+      if (copy) copy.style.transform = `translate3d(${(eased * dir * (mobile ? 12 : 24)).toFixed(1)}px, 0, 0)`;
+      if (gallery) gallery.style.transform = `translate3d(${(eased * dir * (mobile ? -10 : -20)).toFixed(1)}px, 0, 0)`;
 
-      // Écho filaire du titre qui converge dans les lettres au point exact du croisement
       if (echo) {
         const echoOp = Math.min(0.85, Math.abs(v) * 2.2 + Math.abs(vel) * 2.4);
-        echo.style.transform = `translate3d(${(eased * dir * 72).toFixed(1)}px, ${(Math.abs(eased) * dir * 8).toFixed(1)}px, 0) skewX(${(skew * dir * 1.2).toFixed(2)}deg)`;
+        echo.style.transform = `translate3d(${(eased * dir * (mobile ? 36 : 72)).toFixed(1)}px, ${(Math.abs(eased) * dir * 6).toFixed(1)}px, 0) skewX(${(skew * dir * 1.2).toFixed(2)}deg)`;
         echo.style.opacity = echoOp.toFixed(3);
       }
 
-      // Décalage subtil des 3 photos à l'intérieur de chaque carte
       shots.forEach((sh, idx) => {
-        const mult = idx === 0 ? -14 : idx === 1 ? 16 : -10;
+        const mult = (idx === 0 ? -14 : idx === 1 ? 16 : -10) * (mobile ? 0.55 : 1);
         sh.style.transform = `translate3d(0, ${(eased * mult * dir).toFixed(1)}px, 0) scale(${(0.96 + peak * 0.04).toFixed(4)})`;
       });
     });
@@ -1583,12 +1596,12 @@ function initMagneticButtons() {
 renderThumbs(true);
 goHero(0, 1, false);
 if (!reduceMotion.matches) {
-  const ctaWrap = $('.hero-order-wrap');
-  if (ctaWrap) {
-    ctaWrap.animate(
+  const ctaBtn = $('#orderBtn');
+  if (ctaBtn) {
+    ctaBtn.animate(
       [
-        { opacity: 0, transform: 'translate3d(-50%, 14px, 0) scale(0.95)' },
-        { opacity: 1, transform: 'translate3d(-50%, 0, 0) scale(1)' },
+        { opacity: 0, transform: 'translate3d(0, 14px, 0) scale(0.95)' },
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
       ],
       { duration: 460, delay: 200, easing: EASE_OUT, fill: 'backwards' }
     );
@@ -1605,7 +1618,13 @@ $('#year').textContent = new Date().getFullYear();
 
 window.addEventListener('resize', () => {
   updateNav(true);
+  const w = heroEl.clientWidth || window.innerWidth;
   const h = heroEl.clientHeight || window.innerHeight;
-  if (Math.abs(h - lastHeroH) > 16) burstProps(activeDish().id, true);
+  if (Math.abs(w - lastHeroW) > 16 || Math.abs(h - lastHeroH) > 16) {
+    burstProps(activeDish().id, true);
+  }
 });
-document.fonts && document.fonts.ready.then(() => updateNav(true));
+document.fonts && document.fonts.ready.then(() => {
+  updateNav(true);
+  burstProps(activeDish().id, true);
+});
