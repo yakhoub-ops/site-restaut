@@ -1602,29 +1602,63 @@ function initMagneticButtons() {
   });
 }
 
-/* ---------- Init ---------- */
-renderThumbs(true);
-goHero(0, 1, false);
-if (!reduceMotion.matches) {
-  const ctaBtn = $('#orderBtn');
-  if (ctaBtn) {
-    ctaBtn.animate(
-      [
-        { opacity: 0, transform: 'translate3d(0, 14px, 0) scale(0.95)' },
-        { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
-      ],
-      { duration: 460, delay: 200, easing: EASE_OUT, fill: 'backwards' }
-    );
+/* ---------- Preloader de démarrage (sécurisé & anti-blocage) ---------- */
+function playHeroEntrance() {
+  renderThumbs(true);
+  goHero(0, 1, false);
+  if (!reduceMotion.matches) {
+    const ctaBtn = $('#orderBtn');
+    if (ctaBtn) {
+      ctaBtn.animate(
+        [
+          { opacity: 0, transform: 'translate3d(0, 14px, 0) scale(0.95)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+        ],
+        { duration: 460, delay: 200, easing: EASE_OUT, fill: 'backwards' }
+      );
+    }
   }
 }
+
+/* ---------- Init ---------- */
 saveFavs();
 renderGrid(false);
 renderReels();
 renderCart();
 initObservers();
 initMagneticButtons();
+renderThumbs(false);
+goHero(0, 1, true);
 updateNav(true);
 $('#year').textContent = new Date().getFullYear();
+
+(() => {
+  const loader = $('#preloader');
+  if (!loader) { playHeroEntrance(); return; }
+
+  const startedAt = performance.now();
+  const minShow = reduceMotion.matches ? 220 : 1050;
+  let dismissed = false;
+
+  const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
+    loader.classList.add('done');
+    playHeroEntrance();
+    setTimeout(() => loader.remove(), 600);
+  };
+
+  const scheduleDismiss = () => {
+    const wait = Math.max(0, minShow - (performance.now() - startedAt));
+    setTimeout(dismiss, wait);
+  };
+
+  if (document.readyState === 'complete') scheduleDismiss();
+  else window.addEventListener('load', scheduleDismiss, { once: true });
+
+  // Sécurité maximale anti-blocage : débloque toujours la page au plus tard à 1.65s
+  setTimeout(dismiss, 1650);
+})();
 
 window.addEventListener('resize', () => {
   updateNav(true);
