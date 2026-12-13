@@ -1,0 +1,16 @@
+# Médias bruts et captures non utilisés par le site en production
+Capture*.png
+ilustre.mp4
+videoinspiration.mp4
+videoinspireation.mp4
+
+# Dans image/, seul logo.png est utilisé par le site
+image/*
+!image/logo.png
+
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

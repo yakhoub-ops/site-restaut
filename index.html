@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1366, viewport-fit=cover" />
+  <meta name="theme-color" content="#140809" />
+  <title>Kër Mage — Sucré, salé & plateaux faits maison</title>
+  <meta name="description" content="Crêpes, mini pancakes, pastels, beignets et plateaux sur commande. Faits maison, livrés chez vous. Commandez en un clic sur WhatsApp." />
+  <meta property="og:title" content="Kër Mage — Fait maison, livré chez vous" />
+  <meta property="og:description" content="Crêpes, pancakes, pastels, beignets et plateaux. Commandez sur WhatsApp." />
+  <meta property="og:image" content="assets/media/photos/pancakes-choco-fraise.jpg" />
+  <link rel="icon" type="image/png" href="image/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SVG sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7Zm3 0V6a3 3 0 0 1 6 0v1"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></symbol>
+  </svg>
+
+  <!-- ============ HEADER FIXE (style NAMI / videoinspiration.mp4) ============ -->
+  <header class="header" id="siteHeader">
+    <a href="#top" class="brand-lockup" aria-label="Kër Mage — Accueil">
+      <img src="image/logo.png" alt="Logo Kër Mage" class="brand-logo" />
+      <span class="brand-text">
+        <span class="brand-name">KËR MAGE</span>
+        <span class="brand-sub">MAISON GOURMANDE</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#explore" class="nav-link">Carte</a>
+      <button class="nav-link" data-cat="sucre">Sucré</button>
+      <button class="nav-link" data-cat="sale">Salé</button>
+      <button class="nav-link" data-cat="plateaux">Plateaux</button>
+      <a href="#reels" class="nav-link">En cuisine</a>
+      <span class="nav-line" aria-hidden="true"></span>
+    </nav>
+
+    <div class="header-right">
+      <button class="hero-order-top" id="orderBtnTop" type="button">Commander</button>
+      <button class="cart-btn" data-open-cart aria-label="Ouvrir le panier">
+        <svg><use href="#i-bag"/></svg><span class="cart-count" data-cart-count>0</span>
+      </button>
+    </div>
+    <span class="scroll-progress" id="scrollProgress" aria-hidden="true"></span>
+  </header>
+
+  <!-- ============ HERO ORGANIQUE (STYLE CAPTURE + FLUIDITÉ) ============ -->
+  <section class="hero" id="top">
+    <!-- Halo velours très subtil synchronisé au plat -->
+    <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+
+    <!-- Découpe organique ondulée + courbe inférieure droite + trait doré pointillé -->
+    <svg class="hero-shapes" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <path class="hero-blob-left" d="M0,0 L655,0 C662,82 580,145 592,226 C604,306 654,352 632,442 C610,532 534,568 450,558 C382,550 352,602 322,684 C290,770 218,804 146,752 C90,712 46,696 0,736 Z" />
+      <path class="hero-blob-right" d="M888,900 C872,580 1072,198 1440,152 L1440,900 Z" />
+      <line class="hero-dash-accent" x1="1110" y1="146" x2="1238" y2="18" />
+    </svg>
+
+    <!-- Filigrane très discret côté sombre -->
+    <div class="hero-watermark" id="heroWatermark" aria-hidden="true">SUCRÉ</div>
+
+    <!-- Glaçons en verre 3D réfractif autour de l'assiette -->
+    <div class="hero-props" id="heroProps" aria-hidden="true"></div>
+
+    <!-- Grande assiette circulaire flottante à droite -->
+    <div class="hero-stage" id="stage">
+      <div class="hero-orbit" id="heroOrbit"></div>
+    </div>
+
+    <!-- Bloc éditorial à gauche dans la forme organique claire -->
+    <div class="hero-copy" aria-live="polite">
+      <div class="clip-line">
+        <h1 class="hero-cat" id="catTitle">Sucré</h1>
+      </div>
+
+      <div class="hero-dish-sub" id="dishInfo">
+        <h2 class="dish-name" id="dishName"></h2>
+        <p class="dish-desc" id="dishDesc"></p>
+      </div>
+
+      <div class="thumbs" id="thumbs" role="listbox" aria-label="Choisir un produit"></div>
+      <div class="hero-progress" aria-hidden="true"><i id="heroProgressBar"></i></div>
+    </div>
+
+    <!-- Bouton Commander centré en bas sur le fond sombre (style exact capture) -->
+    <div class="hero-order-wrap">
+      <button class="hero-cta" id="orderBtn" type="button">Commander</button>
+    </div>
+  </section>
+
+  <!-- ============ RUBAN ÉDITORIAL FIN ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>FAIT MAISON</span><i>·</i><span>SERVI CHAUD</span><i>·</i><span>SUCRÉ &amp; SALÉ</span><i>·</i><span>PLATEAUX SUR MESURE</span><i>·</i><span>PRÉPARÉ À LA MINUTE</span><i>·</i><span>FAIT MAISON</span><i>·</i><span>SERVI CHAUD</span><i>·</i><span>SUCRÉ &amp; SALÉ</span><i>·</i><span>PLATEAUX SUR MESURE</span><i>·</i><span>PRÉPARÉ À LA MINUTE</span><i>·</i>
+    </div>
+  </div>
+
+  <!-- ============ BANDEAU CINÉTIQUE IVOIRE (FAIT MAISON. SERVI CHAUD.) ============ -->
+  <section class="manifesto" id="manifesto">
+    <div class="manifesto-floaters" aria-hidden="true">
+      <figure class="m-card m-f1"><img src="assets/media/photos/pancakes-choco-fraise.jpg" alt="" loading="lazy" /></figure>
+      <figure class="m-card m-f2"><img src="assets/media/photos/pastels.jpg" alt="" loading="lazy" /></figure>
+      <figure class="m-card m-f3"><img src="assets/media/photos/plateau-sushi.jpg" alt="" loading="lazy" /></figure>
+      <figure class="m-card m-f4"><img src="assets/media/photos/box-crepes.jpg" alt="" loading="lazy" /></figure>
+    </div>
+    <div class="manifesto-inner">
+      <div class="manifesto-row">
+        <span class="manifesto-line m-echo m-echo-dark" aria-hidden="true">Fait maison.</span>
+        <p class="manifesto-line m-dark">Fait maison.</p>
+      </div>
+      <div class="manifesto-cross" aria-hidden="true">
+        <span class="manifesto-cross-line"></span>
+        <span class="manifesto-cross-dot">✦</span>
+        <span class="manifesto-cross-line"></span>
+      </div>
+      <div class="manifesto-row">
+        <span class="manifesto-line m-echo m-echo-red" aria-hidden="true">Servi chaud.</span>
+        <p class="manifesto-line m-red">Servi chaud.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARTES SIGNATURES ÉPURÉES ============ -->
+  <section class="highlights" id="highlights">
+    <article class="hi-card hi-velvet">
+      <div class="hi-copy">
+        <span class="hi-eyebrow">Douceurs à la minute</span>
+        <div class="hi-title-wrap">
+          <span class="hi-title-echo" aria-hidden="true">Box Sucrées &amp; Goûters</span>
+          <h2>Box Sucrées &amp; Goûters</h2>
+        </div>
+        <p>Mini pancakes nappés, crêpes roulées, gaufres chantilly et fondants au chocolat préparés le jour même.</p>
+        <a href="#explore" class="hi-btn" data-jump-filter="sucre">Explorer le sucré <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="hi-gallery">
+        <figure class="hi-shot s1"><img src="assets/media/photos/pancakes-choco-fraise.jpg" alt="Mini Pancakes Choco-Fraise" loading="lazy" /></figure>
+        <figure class="hi-shot s2"><img src="assets/media/photos/pancakes-lotus.jpg" alt="Mini Pancakes Spéculoos Lotus" loading="lazy" /></figure>
+        <figure class="hi-shot s3"><img src="assets/media/photos/crepe-nutella-banane.jpg" alt="Crêpe Nutella Banane" loading="lazy" /></figure>
+      </div>
+    </article>
+
+    <div class="hi-cross" aria-hidden="true">
+      <span class="hi-cross-line"></span>
+      <span class="hi-cross-dot">✦</span>
+      <span class="hi-cross-line"></span>
+    </div>
+
+    <article class="hi-card hi-espresso">
+      <div class="hi-copy">
+        <span class="hi-eyebrow">Réceptions &amp; partages</span>
+        <div class="hi-title-wrap">
+          <span class="hi-title-echo" aria-hidden="true">Plateaux sur mesure</span>
+          <h2>Plateaux sur mesure</h2>
+        </div>
+        <p>Sushis, charcuterie, fromages, fruits taillés et bouchées salées croustillantes pour vos événements.</p>
+        <a href="#explore" class="hi-btn" data-jump-filter="plateaux">Voir les plateaux <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="hi-gallery">
+        <figure class="hi-shot s1"><img src="assets/media/photos/plateau-sushi.jpg" alt="Grand Plateau Sushi" loading="lazy" /></figure>
+        <figure class="hi-shot s2"><img src="assets/media/photos/plateau-apero.jpg" alt="Plateau Apéro Gourmand" loading="lazy" /></figure>
+        <figure class="hi-shot s3"><img src="assets/media/photos/plateau-fruits.jpg" alt="Plateau Fruits Découpés" loading="lazy" /></figure>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ SCÈNE VIDÉO AU SCROLL (7 étapes silencieuses) ============ -->
+  <section class="cine" id="cine" data-chapter="0" aria-label="En cuisine, étape par étape">
+    <div class="cine-sticky">
+      <div class="cine-ambient" aria-hidden="true">
+        <div class="cine-bg is-active" data-cine-bg="0" style="background-image:url(assets/media/photos/beignets-friture.jpg)"></div>
+        <div class="cine-bg" data-cine-bg="1" style="background-image:url(assets/media/photos/beignets.jpg)"></div>
+        <div class="cine-bg" data-cine-bg="2" style="background-image:url(assets/media/photos/fondant-chocolat.jpg)"></div>
+        <div class="cine-bg" data-cine-bg="3" style="background-image:url(assets/media/photos/crepes-mangue.jpg)"></div>
+        <div class="cine-bg" data-cine-bg="4" style="background-image:url(assets/media/photos/gaufres-fraise.jpg)"></div>
+        <div class="cine-bg" data-cine-bg="5" style="background-image:url(assets/media/photos/box-pastels.jpg)"></div>
+        <div class="cine-bg" data-cine-bg="6" style="background-image:url(assets/media/photos/rouleaux.jpg)"></div>
+      </div>
+
+      <div class="cine-spotlight" id="cineSpotlight">
+        <video class="cine-vid is-active" data-cine-vid="0" src="assets/media/videos/beignets-friture.mp4" poster="assets/media/photos/beignets-friture.jpg" muted loop playsinline preload="metadata"></video>
+        <video class="cine-vid" data-cine-vid="1" src="assets/media/videos/beignets.mp4" poster="assets/media/photos/beignets.jpg" muted loop playsinline preload="none"></video>
+        <video class="cine-vid" data-cine-vid="2" src="assets/media/videos/fondant-chocolat.mp4" poster="assets/media/photos/fondant-chocolat.jpg" muted loop playsinline preload="none"></video>
+        <video class="cine-vid" data-cine-vid="3" src="assets/media/videos/crepes-mangue.mp4" poster="assets/media/photos/crepes-mangue.jpg" muted loop playsinline preload="none"></video>
+        <video class="cine-vid" data-cine-vid="4" src="assets/media/videos/gaufres-fraise.mp4" poster="assets/media/photos/gaufres-fraise.jpg" muted loop playsinline preload="none"></video>
+        <video class="cine-vid" data-cine-vid="5" src="assets/media/videos/box-pastels.mp4" poster="assets/media/photos/box-pastels.jpg" muted loop playsinline preload="none"></video>
+        <video class="cine-vid" data-cine-vid="6" src="assets/media/videos/rouleaux.mp4" poster="assets/media/photos/rouleaux.jpg" muted loop playsinline preload="none"></video>
+      </div>
+
+      <div class="cine-copy" aria-live="polite">
+        <span class="cine-kicker">En cuisine</span>
+        <div class="cine-copy-inner" id="cineCopy">
+          <div class="cine-num" id="cineNum">01</div>
+          <h2 class="cine-heading" id="cineHeading">Friture</h2>
+          <p class="cine-desc" id="cineDesc">Dans l'huile dorée, nos beignets gonflent minute sous vos yeux.</p>
+        </div>
+        <div class="cine-actions">
+          <button class="cine-cta" id="cineOrderBtn" type="button">Découvrir ce plat <svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+
+      <div class="cine-timebox" aria-hidden="true">
+        <span class="cine-time" id="cineTime">0:00</span>
+        <span class="cine-timelabel">De la cuisine à votre table</span>
+      </div>
+
+      <div class="cine-segments" id="cineSegments" aria-label="Étapes"></div>
+    </div>
+  </section>
+
+  <!-- ============ EXPLORER (galerie) ============ -->
+  <section class="explore" id="explore">
+    <div class="explore-head">
+      <div>
+        <span class="eyebrow">La carte</span>
+        <h2 class="h2">Explorer nos gourmandises</h2>
+      </div>
+      <p class="explore-count" id="exploreCount" aria-live="polite"></p>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <input type="search" id="search" placeholder="Rechercher un produit" autocomplete="off" />
+        <svg><use href="#i-search"/></svg>
+      </label>
+      <div class="chips" id="chips" role="tablist" aria-label="Filtrer">
+        <button class="chip is-active" data-filter="all">Tout</button>
+        <button class="chip" data-filter="sucre">Sucré</button>
+        <button class="chip" data-filter="sale">Salé</button>
+        <button class="chip" data-filter="plateaux">Plateaux</button>
+        <button class="chip" data-filter="fav"><svg><use href="#i-heart"/></svg> Favoris <span class="chip-badge" id="favCount">0</span></button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Aucun produit ne correspond. Essayez un autre mot.</p>
+  </section>
+
+  <!-- ============ À LA MINUTE (Reels) ============ -->
+  <section class="reels" id="reels">
+    <div class="reels-head">
+      <div>
+        <span class="eyebrow">Savoir-faire</span>
+        <h2 class="h2">À la minute</h2>
+      </div>
+      <div class="reels-nav">
+        <button class="round-btn" data-reel-scroll="-1" aria-label="Précédent"><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+        <button class="round-btn" data-reel-scroll="1" aria-label="Suivant"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="reels-track" id="reelsTrack"></div>
+  </section>
+
+  <!-- ============ BENTO / À PROPOS ============ -->
+  <section class="about" id="about">
+    <div class="bento">
+      <figure class="tile tile-photo t-a reveal"><img src="assets/media/photos/box-crepes.jpg" alt="Box de crêpes fleurie" loading="lazy"></figure>
+      <div class="tile tile-text t-b reveal">
+        <span class="eyebrow">Notre histoire</span>
+        <h2 class="h2">Tout est préparé à la main, chaque jour.</h2>
+        <p>Des crêpes aux plateaux de fête, on cuisine en petites quantités pour que tout arrive frais, beau et généreux. Pas de surgelé industriel, juste du fait maison.</p>
+      </div>
+      <div class="tile tile-video t-c reveal">
+        <video src="assets/media/videos/fondant-chocolat.mp4" poster="assets/media/photos/fondant-chocolat.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        <span class="tile-label">Fondant au chocolat</span>
+      </div>
+      <div class="tile tile-dark t-d reveal">
+        <strong>Livraison</strong>
+        <p>On livre chez vous ou au bureau. Retrait possible sur place.</p>
+      </div>
+      <div class="tile tile-accent t-e reveal">
+        <strong>Événements</strong>
+        <p>Anniversaires, baptêmes, réunions : plateaux et box sur mesure.</p>
+        <a href="#contact" class="tile-link">Demander un devis <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <figure class="tile tile-photo t-f reveal"><img src="assets/media/photos/plateau-apero.jpg" alt="Plateau apéro" loading="lazy"></figure>
+      <div class="tile tile-video t-g reveal">
+        <video src="assets/media/videos/box-pastels.mp4" poster="assets/media/photos/box-pastels.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        <span class="tile-label">Cornets panés &amp; sauces</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BANDEAU ÉDITORIAL (style LIFE HAPPENS. FOOD HELPS.) ============ -->
+  <section class="statement" id="statement">
+    <div class="statement-inner reveal">
+      <div class="clip-line"><p class="st-line">Les envies passent.</p></div>
+      <div class="clip-line"><p class="st-line st-accent"><em>Le goût reste.</em></p></div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ROUGE SIGNATURE (style ilustre.mp4) ============ -->
+  <footer class="footer-crave" id="contact">
+    <div class="footer-top reveal">
+      <div class="footer-brand">
+        <img src="image/logo.png" alt="Kër Mage" class="footer-logo" loading="lazy" />
+        <span class="footer-eyebrow">Une envie ?</span>
+        <h2 class="footer-title">Commandez en une minute sur WhatsApp.</h2>
+        <a class="wa-btn" data-wa-direct href="#"><svg><use href="#i-wa"/></svg> Écrire sur WhatsApp</a>
+      </div>
+      <dl class="footer-info">
+        <div><dt>Horaires</dt><dd>Tous les jours · 9h – 22h</dd></div>
+        <div><dt>Zone</dt><dd>Thiès et alentours</dd></div>
+        <div><dt>Téléphone / WhatsApp</dt><dd><a href="tel:+221787475736">+221 78 747 57 36</a></dd></div>
+      </dl>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Kër Mage · Fait maison avec amour.</span>
+      <a href="#top" class="footer-up">Retour en haut ↑</a>
+    </div>
+    <div class="footer-giant" aria-hidden="true">KËR MAGE.</div>
+  </footer>
+
+  <!-- Panier accessible depuis l'en-tête fixe -->
+
+  <!-- ============ FICHE PRODUIT ============ -->
+  <dialog class="modal product" id="productDlg" aria-labelledby="pdName">
+    <div class="product-card">
+      <button class="modal-close" data-close aria-label="Fermer"><svg><use href="#i-x"/></svg></button>
+      <div class="product-media" id="pdMedia"></div>
+      <div class="product-body">
+        <span class="eyebrow" id="pdCat"></span>
+        <h3 id="pdName"></h3>
+        <p class="product-desc" id="pdDesc"></p>
+        <div class="product-actions">
+          <div class="qty">
+            <button type="button" class="qty-btn" data-pd-step="-1" aria-label="Moins">−</button>
+            <output id="pdQty">1</output>
+            <button type="button" class="qty-btn" data-pd-step="1" aria-label="Plus">+</button>
+          </div>
+          <button class="btn-dark" id="pdAdd">Ajouter au panier</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ STORIES (plein écran silencieux) ============ -->
+  <dialog class="stories" id="storyDlg" aria-label="En cuisine">
+    <div class="story-frame">
+      <div class="story-bars" id="storyBars"></div>
+      <video id="storyVideo" muted playsinline></video>
+      <button class="story-tap prev" data-story="-1" tabindex="-1" aria-label="Précédent"></button>
+      <button class="story-tap next" data-story="1" tabindex="-1" aria-label="Suivant"></button>
+      <div class="story-top">
+        <span class="story-brand">
+          <img src="image/logo.png" alt="Kër Mage" />
+          <span class="logo logo-light">Kër Mage</span>
+        </span>
+        <div>
+          <button class="icon-btn" data-close aria-label="Fermer"><svg><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+      <div class="story-bottom">
+        <div>
+          <strong id="storyName"></strong>
+          <span id="storyCat"></span>
+        </div>
+        <button class="btn-light" id="storyAdd">Ajouter au panier</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ PANIER ============ -->
+  <dialog class="drawer" id="cartDlg" aria-labelledby="cartTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3 id="cartTitle">Votre panier</h3>
+        <button class="icon-btn dark" data-close aria-label="Fermer"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <ul class="cart-list" id="cartList"></ul>
+      <div class="cart-empty" id="cartEmpty">
+        <svg><use href="#i-bag"/></svg>
+        <p>Votre panier est vide.</p>
+        <a href="#explore" class="btn-dark" data-close>Voir la carte</a>
+      </div>
+      <form class="drawer-foot" id="checkout">
+        <div class="field-row">
+          <input name="name" placeholder="Votre nom" autocomplete="name" required />
+          <input name="address" placeholder="Quartier / adresse" autocomplete="street-address" />
+        </div>
+        <input name="note" placeholder="Note (heure de livraison, allergies…)" />
+        <div class="cart-total"><span>Articles sélectionnés</span><strong id="cartItemsCount">0</strong></div>
+        <button class="wa-btn full" type="submit"><svg><use href="#i-wa"/></svg> Commander sur WhatsApp</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
