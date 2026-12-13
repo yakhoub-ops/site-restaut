@@ -15,15 +15,21 @@ const CATS = {
   plateaux: 'Plateaux',
 };
 
+const CAT_THEME_COLOR = {
+  sucre: '#3e0b18',
+  sale: '#421f05',
+  plateaux: '#063426',
+};
+
 /* Tous les produits réels du client (photos & vidéos silencieuses de assets/media/) */
 const ITEMS = [
-  // ---------- SUCRÉ ----------
+  // ---------- SUCRÉ (univers velours rubis / framboise / cacao chaud) ----------
   {
     id: 'pancakes-choco-fraise',
     cat: 'sucre',
     hero: true,
     word: 'PANCAKES',
-    bg: 'radial-gradient(circle at 72% 48%, #8f1d22 0%, #4d0d11 56%, #190406 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #c91e3e 0%, #6e0d22 52%, #24040c 100%)',
     name: 'Mini Pancakes Choco-Fraise',
     img: 'assets/media/photos/pancakes-choco-fraise.jpg',
     desc: 'Box généreuse de mini pancakes moelleux nappés de chocolat fondant, fraises fraîches et biscuits Oreo.',
@@ -33,7 +39,7 @@ const ITEMS = [
     cat: 'sucre',
     hero: true,
     word: 'SPÉCULOOS',
-    bg: 'radial-gradient(circle at 72% 48%, #9e5a16 0%, #572d08 56%, #1c0d03 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #b82246 0%, #630f26 52%, #22050d 100%)',
     name: 'Mini Pancakes Spéculoos Lotus',
     img: 'assets/media/photos/pancakes-lotus.jpg',
     desc: 'Mini pancakes tièdes généreusement nappés de pâte à tartiner Lotus Biscoff et éclats de spéculoos.',
@@ -43,7 +49,7 @@ const ITEMS = [
     cat: 'sucre',
     hero: true,
     word: 'CRÊPES',
-    bg: 'radial-gradient(circle at 72% 48%, #59331f 0%, #2e170d 56%, #120805 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #9e1b44 0%, #540c25 52%, #1d040e 100%)',
     name: 'Crêpe Nutella Banane',
     img: 'assets/media/photos/crepe-nutella-banane.jpg',
     desc: 'Crêpe dorée garnie de chocolat fondant, rondelles de banane fraîche et carrés de chocolat en box kraft.',
@@ -53,7 +59,7 @@ const ITEMS = [
     cat: 'sucre',
     hero: true,
     word: 'MANGUE',
-    bg: 'radial-gradient(circle at 72% 48%, #a66d14 0%, #5c3707 56%, #1f1103 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #c72852 0%, #6b102a 52%, #24040e 100%)',
     name: 'Crêpes Crème & Mangue',
     img: 'assets/media/photos/crepes-mangue.jpg',
     video: 'assets/media/videos/crepes-mangue.mp4',
@@ -64,7 +70,7 @@ const ITEMS = [
     cat: 'sucre',
     hero: true,
     word: 'GAUFRES',
-    bg: 'radial-gradient(circle at 72% 48%, #8a1929 0%, #4a0b16 56%, #190307 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #d41c3c 0%, #750c20 52%, #26030b 100%)',
     name: 'Gaufres Fraise Chantilly',
     img: 'assets/media/photos/gaufres-fraise.jpg',
     video: 'assets/media/videos/gaufres-fraise.mp4',
@@ -94,13 +100,13 @@ const ITEMS = [
     desc: 'Beignets légers, dorés et frits minute pour accompagner vos goûters et pauses gourmandes.',
   },
 
-  // ---------- SALÉ ----------
+  // ---------- SALÉ (univers safran doré / ambre épicé / cuivre brûlé) ----------
   {
     id: 'pastels',
     cat: 'sale',
     hero: true,
     word: 'PASTELS',
-    bg: 'radial-gradient(circle at 72% 48%, #994d14 0%, #542407 56%, #1d0b02 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #dc740c 0%, #7a3906 52%, #291202 100%)',
     name: 'Pastels Maison',
     img: 'assets/media/photos/pastels.jpg',
     desc: 'Chaussons dorés et croustillants préparés à la main, farcis selon notre recette épicée.',
@@ -110,7 +116,7 @@ const ITEMS = [
     cat: 'sale',
     hero: true,
     word: 'CORNETS',
-    bg: 'radial-gradient(circle at 72% 48%, #8c2116 0%, #4a0e0a 56%, #1a0403 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #d45b12 0%, #752b07 52%, #260d02 100%)',
     name: 'Box Cornets Panés & Sauces',
     img: 'assets/media/photos/box-pastels.jpg',
     video: 'assets/media/videos/box-pastels.mp4',
@@ -121,7 +127,7 @@ const ITEMS = [
     cat: 'sale',
     hero: true,
     word: 'CROUSTI',
-    bg: 'radial-gradient(circle at 72% 48%, #8f5712 0%, #4d2c07 56%, #1c0f02 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #c9800a 0%, #6e4105 52%, #241502 100%)',
     name: 'Triangles Panés Croustillants',
     img: 'assets/media/photos/triangles-panes.jpg',
     desc: 'Triangles dorés à la panure fine, ultra croustillants à l’extérieur et généreusement garnis.',
@@ -131,7 +137,7 @@ const ITEMS = [
     cat: 'sale',
     hero: true,
     word: 'WRAPS',
-    bg: 'radial-gradient(circle at 72% 48%, #2f5236 0%, #172b1c 56%, #08120b 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #cc6a14 0%, #703507 52%, #261202 100%)',
     name: 'Wraps Grillés',
     img: 'assets/media/photos/wraps-grilles.jpg',
     desc: 'Triangles de tortillas toastés au grill avec garniture fondante, parfaits pour un déjeuner rapide.',
@@ -141,20 +147,20 @@ const ITEMS = [
     cat: 'sale',
     hero: true,
     word: 'ROULEAUX',
-    bg: 'radial-gradient(circle at 72% 48%, #87371b 0%, #4a1a0b 56%, #1a0803 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #bf5310 0%, #692806 52%, #240c02 100%)',
     name: 'Rouleaux Feuilletés',
     img: 'assets/media/photos/rouleaux.jpg',
     video: 'assets/media/videos/rouleaux.mp4',
     desc: 'Barquette de roulés feuilletés préparés maison, prêts à partager en famille ou entre amis.',
   },
 
-  // ---------- PLATEAUX ----------
+  // ---------- PLATEAUX (univers émeraude royale / vert forêt Kër Mage / jade) ----------
   {
     id: 'plateau-sushi',
     cat: 'plateaux',
     hero: true,
     word: 'SUSHIS',
-    bg: 'radial-gradient(circle at 72% 48%, #1f5443 0%, #0f2e25 56%, #05120e 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #108a66 0%, #084a37 52%, #031c15 100%)',
     name: 'Grand Plateau Sushi & Rouleaux',
     img: 'assets/media/photos/plateau-sushi.jpg',
     desc: 'Assortiment festif de makis, california rolls, nigiris et rouleaux de printemps frais avec sauces.',
@@ -164,7 +170,7 @@ const ITEMS = [
     cat: 'plateaux',
     hero: true,
     word: 'ROLLS',
-    bg: 'radial-gradient(circle at 72% 48%, #204557 0%, #102530 56%, #050f14 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #0e7c8a 0%, #07434d 52%, #03191e 100%)',
     name: 'Duo Sushi & Printemps',
     img: 'assets/media/photos/sushi-rolls.jpg',
     desc: 'Sélection gourmande de rolls croustillants, makis frais et rouleaux de printemps aux légumes croquants.',
@@ -174,7 +180,7 @@ const ITEMS = [
     cat: 'plateaux',
     hero: true,
     word: 'APÉRO',
-    bg: 'radial-gradient(circle at 72% 48%, #6e1a2c 0%, #380b16 56%, #140308 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #198558 0%, #0a472e 52%, #041a11 100%)',
     name: 'Plateau Apéro Gourmand',
     img: 'assets/media/photos/plateau-apero.jpg',
     desc: 'Charcuterie variée, fromages, dattes, fruits frais et crackers pour recevoir sans effort.',
@@ -184,7 +190,7 @@ const ITEMS = [
     cat: 'plateaux',
     hero: true,
     word: 'PLATEAUX',
-    bg: 'radial-gradient(circle at 72% 48%, #751f1c 0%, #3d0e0e 56%, #170405 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #0f7864 0%, #074036 52%, #031814 100%)',
     name: 'Plateau Charcuterie & Fromages',
     img: 'assets/media/photos/plateau-charcuterie.jpg',
     desc: 'Grand plateau convivial mêlant charcuteries fines, fromages tranchés, cornichons et touches fruitées.',
@@ -194,7 +200,7 @@ const ITEMS = [
     cat: 'plateaux',
     hero: true,
     word: 'FRUITS',
-    bg: 'radial-gradient(circle at 72% 48%, #9c5210 0%, #572906 56%, #1f0d02 100%)',
+    bg: 'radial-gradient(circle at 74% 48%, #1e8f60 0%, #0c4d33 52%, #041d13 100%)',
     name: 'Plateau Fruits Découpés',
     img: 'assets/media/photos/plateau-fruits.jpg',
     desc: 'Oranges et clémentines taillées en fleurs accompagnées de kiwis frais pour une note vitaminée.',
@@ -530,12 +536,21 @@ function renderThumbs(animate = false) {
   }
 }
 
+const themeColorMeta = $('meta[name="theme-color"]');
+function applyHeroTheme(cat) {
+  document.body.dataset.heroCat = cat;
+  if (themeColorMeta && CAT_THEME_COLOR[cat]) {
+    themeColorMeta.setAttribute('content', CAT_THEME_COLOR[cat]);
+  }
+}
+
 function goHero(idx, dir, instant = false, fromDragX = 0) {
   const list = heroList();
   const nextIdx = mod(idx, list.length);
   if (!instant && nextIdx === heroState.idx && dir === 0) return;
   heroState.idx = nextIdx;
   heroState.elapsed = 0;
+  applyHeroTheme(heroState.cat);
   const d = activeDish();
   setHeroBg(d.bg, dir || 1, instant);
   transitionPlate(d, dir || 1, instant, fromDragX);
